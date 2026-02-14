@@ -1,0 +1,205 @@
+/* Reset some default styles */
+body {
+    font-family: 'Georgia', serif; /* More elegant font */
+    background: url('https://via.placeholder.com/800x600/ff0000/ffffff?text=Hearts') no-repeat center center fixed; /* Red background with hearts (replace with your image) */
+    background-size: cover;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Card container (like a pop-up card) */
+.card {
+    background: rgba(0, 0, 0, 0.8); /* Dark overlay for elegance */
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    max-width: 90%;
+    width: 350px; /* Default width for desktops */
+    margin: 20px;
+    transition: transform 0.5s ease; /* Smooth opening animation */
+}
+
+/* Front of the card (initial view) */
+.card-front {
+    cursor: pointer;
+}
+
+.card-front h1 {
+    font-size: 1.8em;
+    color: #ff69b4; /* Pink accent */
+    margin: 0;
+}
+
+/* Inside of the card (revealed after click) */
+.card-inside {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.card-inside.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.card-inside h2 {
+    font-size: 2em;
+    margin-bottom: 15px;
+    color: #ff1493; /* Deep pink */
+}
+
+.message {
+    font-size: 1.1em;
+    margin-bottom: 25px;
+    color: #f8f8f8;
+}
+
+/* Button styles (centered) */
+.buttons {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+}
+
+button {
+    background: #dc143c; /* Crimson red */
+    color: white;
+    border: 2px solid #ff69b4; /* Pink border */
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    min-width: 120px;
+    min-height: 50px;
+    position: relative; /* For moving the No button */
+}
+
+button:hover {
+    background: #b22222; /* Darker red on hover */
+    transform: scale(1.05); /* Slight grow on hover */
+}
+
+/* Hidden response area */
+.hidden {
+    display: none;
+}
+
+#response {
+    margin-top: 20px;
+    font-size: 1.4em;
+    color: #ff69b4;
+    animation: fadeIn 1s ease; /* Fade-in animation */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Photo section */
+#photo-section {
+    margin-top: 30px;
+}
+
+#photo-section h3 {
+    font-size: 1.5em;
+    color: #ff69b4;
+    margin-bottom: 15px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.photo-grid img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.photo-grid img:hover {
+    transform: scale(1.05);
+}
+
+/* Desktop-specific styles (for screens 769px and wider) */
+@media (min-width: 769px) {
+    .card {
+        width: 450px; /* Wider on desktops */
+        padding: 30px; /* More padding */
+    }
+
+    .card-front h1 {
+        font-size: 2em; /* Larger text */
+    }
+
+    .card-inside h2 {
+        font-size: 2.2em;
+    }
+
+    .message {
+        font-size: 1.2em;
+    }
+
+    button {
+        padding: 18px 35px;
+        font-size: 1.3em;
+        min-width: 140px;
+        min-height: 55px;
+    }
+
+    #response {
+        font-size: 1.5em;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on desktop */
+    }
+}
+
+/* Mobile-specific styles (for screens smaller than 769px) */
+@media (max-width: 768px) {
+    .card {
+        padding: 15px;
+        width: 95%;
+        margin: 10px;
+    }
+
+    .card-front h1 {
+        font-size: 1.5em;
+    }
+
+    .card-inside h2 {
+        font-size: 1.7em;
+    }
+
+    .message {
+        font-size: 1em;
+    }
+
+    button {
+        padding: 20px 40px;
+        font-size: 1.4em;
+        min-width: 160px;
+        min-height: 60px;
+    }
+
+    #response {
+        font-size: 1.2em;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr; /* Single column on mobile */
+    }
+}
